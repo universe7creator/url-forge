@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Forge — QR Codes, Short URLs & Link Management</title>
+  <meta name="description" content="Generate beautiful QR codes, short URLs, and manage all your links in one powerful dashboard. Perfect for marketers, developers, and businesses.">
+  <meta property="og:title" content="URL Forge — All-in-One Link Management">
+  <meta property="og:description" content="Generate QR codes, short URLs, and manage links in one powerful dashboard.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-card: rgba(255,255,255,0.03);
+      --border-subtle: rgba(255,255,255,0.08);
+      --border-glow: rgba(139,92,246,0.4);
+      --text-primary: #ffffff;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-purple: #8b5cf6;
+      --accent-blue: #3b82f6;
+      --accent-pink: #ec4899;
+      --accent-green: #22c55e;
+      --gradient-main: linear-gradient(135deg, #8b5cf6 0%, #3b82f6 50%, #ec4899 100%);
+      --gradient-text: linear-gradient(135deg, #8b5cf6, #3b82f6);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-secondary); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-purple); border-radius: 4px; }
+
+    /* Background Effects */
+    .bg-grid {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background-image:
+        linear-gradient(rgba(139,92,246,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139,92,246,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-glow {
+      position: fixed;
+      top: -50%; left: -50%; width: 200%; height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(139,92,246,0.15) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 70%, rgba(59,130,246,0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+      animation: glowPulse 15s ease-in-out infinite alternate;
+    }
+    @keyframes glowPulse { from { opacity: 0.5; } to { opacity: 1; } }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 1rem 0;
+      background: rgba(10,10,15,0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 1000;
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .logo span { font-size: 1.75rem; }
+    .header-cta {
+      background: var(--gradient-main);
+      color: white;
+      padding: 0.6rem 1.25rem;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+    .header-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(139,92,246,0.4); }
+
+    /* Hero Section */
+    .hero {
+      padding: 12rem 0 8rem;
+      text-align: center;
+      position: relative;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 50px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+      animation: fadeInDown 0.8s ease-out;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      background: var(--accent-green);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff 0%, #c4b5fd 50%, #93c5fd 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: fadeInUp 0.8s ease-out 0.2s both;
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tagline {
+      font-size: 1.35rem;
+      color: var(--text-secondary);
+      max-width: 650px;
+      margin: 0 auto 2.5rem;
+      animation: fadeInUp 0.8s ease-out 0.4s both;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease-out 0.6s both;
+    }
+    .btn-primary {
+      background: var(--gradient-main);
+      color: white;
+      padding: 1rem 2.5rem;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    .btn-primary:hover::before { left: 100%; }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(139,92,246,0.4);
+    }
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      padding: 1rem 2.5rem;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent-purple);
+      background: rgba(139,92,246,0.1);
+    }
+
+    /* Trust Badges */
+    .trust-badges {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+      animation: fadeInUp 0.8s ease-out 0.8s both;
+    }
+    .trust-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    .trust-badge::before {
+      content: '✓';
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    /* Demo Section */
+    .demo-section {
+      padding: 6rem 0;
+    }
+    .demo-card {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 24px;
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .demo-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gradient-main);
+    }
+    .demo-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+    .demo-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .demo-dot.red { background: #ef4444; }
+    .demo-dot.yellow { background: #eab308; }
+    .demo-dot.green { background: #22c55e; }
+
+    .demo-input-group {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .demo-input {
+      flex: 1;
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-family: inherit;
+      transition: border-color 0.3s ease;
+    }
+    .demo-input:focus {
+      outline: none;
+      border-color: var(--accent-purple);
+    }
+    .demo-select {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      color: var(--text-primary);
+      font-size: 1rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .demo-btn {
+      background: var(--gradient-main);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      border: none;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .demo-btn:hover {
+      transform: scale(1.02);
+      box-shadow: 0 10px 30px rgba(139,92,246,0.3);
+    }
+
+    .demo-result {
+      background: var(--bg-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      min-height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .demo-qr-placeholder {
+      width: 150px;
+      height: 150px;
+      background:
+        linear-gradient(90deg, var(--text-primary) 2px, transparent 2px) 0 0 / 10px 10px,
+        linear-gradient(var(--text-primary) 2px, transparent 2px) 0 0 / 10px 10px;
+      border-radius: 12px;
+      opacity: 0.3;
+    }
+    .demo-result-text {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    .demo-url {
+      font-family: monospace;
+      color: var(--accent-blue);
+      background: var(--bg-card);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+    }
+
+    /* Features Section */
+    .features { padding: 6rem 0; }
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 1.125rem;
+      margin-bottom: 4rem;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .feature-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: var(--gradient-main);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-glow);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .feature-card:hover::before { transform: scaleX(1); }
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+    .feature-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .feature-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* How It Works */
+    .how-it-works { padding: 6rem 0; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      position: relative;
+    }
+    .steps::before {
+      content: '';
+      position: absolute;
+      top: 40px;
+      left: 15%;
+      width: 70%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue));
+      opacity: 0.3;
+    }
+    .step {
+      text-align: center;
+      position: relative;
+    }
+    .step-number {
+      width: 80px;
+      height: 80px;
+      background: var(--bg-card);
+      border: 2px solid var(--accent-purple);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 0 auto 1.5rem;
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .step h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .step p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Pricing */
+    .pricing { padding: 6rem 0; }
+    .pricing-card {
+      max-width: 500px;
+      margin: 0 auto;
+      background: var(--bg-secondary);
+      border: 2px solid var(--accent-purple);
+      border-radius: 28px;
+      padding: 3rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(139,92,246,0.2);
+    }
+    .pricing-card::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(139,92,246,0.1) 0%, transparent 50%);
+      animation: rotate 20s linear infinite;
+    }
+    @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .pricing-content { position: relative; z-index: 1; }
+    .pricing-badge {
+      display: inline-block;
+      background: rgba(139,92,246,0.2);
+      color: var(--accent-purple);
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    .pricing-price {
+      font-size: 4rem;
+      font-weight: 800;
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 0.5rem;
+    }
+    .pricing-price span {
+      font-size: 1.5rem;
+      -webkit-text-fill-color: var(--text-secondary);
+    }
+    .pricing-desc {
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+    .pricing-features {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+    .pricing-features li {
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .pricing-features li::before {
+      content: '✓';
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+    .pricing-cta {
+      width: 100%;
+      background: var(--gradient-main);
+      color: white;
+      padding: 1.25rem;
+      border-radius: 14px;
+      border: none;
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .pricing-cta:hover {
+      transform: scale(1.02);
+      box-shadow: 0 15px 40px rgba(139,92,246,0.4);
+    }
+    .pricing-guarantee {
+      margin-top: 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    /* FAQ */
+    .faq { padding: 6rem 0; }
+    .faq-list {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      margin-bottom: 1rem;
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1.5rem;
+      text-align: left;
+      color: var(--text-primary);
+      font-size: 1.1rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-question::after {
+      content: '+';
+      font-size: 1.5rem;
+      color: var(--accent-purple);
+      transition: transform 0.3s ease;
+    }
+    .faq-item[open] .faq-question::after { transform: rotate(45deg); }
+    .faq-answer {
+      padding: 0 1.5rem 1.5rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* Footer */
+    footer {
+      padding: 4rem 0 2rem;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+    .footer-logo span { font-size: 1.75rem; }
+    .footer-text {
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .footer-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .footer-links a:hover { color: var(--accent-purple); }
+    .copyright {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .hero { padding: 10rem 0 5rem; }
+      .hero h1 { font-size: 2.5rem; }
+      .hero-tagline { font-size: 1.1rem; }
+      .trust-badges { gap: 1rem; }
+      .steps { grid-template-columns: 1fr; }
+      .steps::before { display: none; }
+      .demo-input-group { flex-direction: column; }
+      .pricing-card { padding: 2rem; margin: 0 1rem; }
+    }
+
+    /* Animations */
+    .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <header>
+    <div class="container header-inner">
+      <div class="logo"><span>⚡</span> URL Forge</div>
+      <button class="header-cta" id="headerBuyBtn">Get Started</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">Now with custom QR colors</div>
+        <h1>All Your Links,<br>One Powerful Tool</h1>
+        <p class="hero-tagline">Generate stunning QR codes, create short URLs, and manage all your links in one beautiful dashboard. Perfect for marketers, developers, and businesses.</p>
+        <div class="hero-cta-group">
+          <button class="btn-primary" id="heroBuyBtn">Start Free Trial</button>
+          <a href="#demo" class="btn-secondary">See It in Action</a>
+        </div>
+        <div class="trust-badges">
+          <span class="trust-badge">No signup required</span>
+          <span class="trust-badge">Instant generation</span>
+          <span class="trust-badge">API ready</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section" id="demo">
+      <div class="container">
+        <div class="demo-card">
+          <div class="demo-header">
+            <div class="demo-dot red"></div>
+            <div class="demo-dot yellow"></div>
+            <div class="demo-dot green"></div>
+          </div>
+          <div class="demo-input-group">
+            <input type="text" class="demo-input" id="demoUrl" placeholder="Enter your URL..." value="https://example.com/my-awesome-product">
+            <select class="demo-select" id="demoType">
+              <option value="qr">QR Code</option>
+              <option value="short">Short URL</option>
+            </select>
+            <button class="demo-btn" id="generateBtn">Generate</button>
+          </div>
+          <div class="demo-result" id="demoResult">
+            <div class="demo-qr-placeholder"></div>
+            <p class="demo-result-text">Your generated QR code will appear here</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <h2 class="section-title">Powerful Features</h2>
+        <p class="section-subtitle">Everything you need to manage and track your links</p>
+        <div class="features-grid">
+          <div class="feature-card fade-in">
+            <div class="feature-icon">🎨</div>
+            <h3>Custom QR Codes</h3>
+            <p>Create beautiful QR codes with your brand colors, logos, and custom frames. Stand out from the crowd.</p>
+          </div>
+          <div class="feature-card fade-in">
+            <div class="feature-icon">🔗</div>
+            <h3>Smart Short URLs</h3>
+            <p>Shorten long URLs into memorable links. Track clicks, geographic data, and device types.</p>
+          </div>
+          <div class="feature-card fade-in">
+            <div class="feature-icon">📊</div>
+            <h3>Analytics Dashboard</h3>
+            <p>Get detailed insights with real-time analytics. See where your visitors come from and what they click.</p>
+          </div>
+          <div class="feature-card fade-in">
+            <div class="feature-icon">🔌</div>
+            <h3>Developer API</h3>
+            <p>Integrate URL Forge into your apps with our simple REST API. Webhooks, bulk operations, and more.</p>
+          </div>
+          <div class="feature-card fade-in">
+            <div class="feature-icon">🛡️</div>
+            <h3>Secure & Reliable</h3>
+            <p>Enterprise-grade security with 99.9% uptime SLA. Your links are always available.</p>
+          </div>
+          <div class="feature-card fade-in">
+            <div class="feature-icon">📱</div>
+            <h3>Mobile Friendly</h3>
+            <p>Manage all your links from anywhere. Beautiful mobile app for iOS and Android.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how-it-works">
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-subtitle">Get started in seconds, not hours</p>
+        <div class="steps">
+          <div class="step fade-in">
+            <div class="step-number">1</div>
+            <h3>Enter Your URL</h3>
+            <p>Paste your long URL or upload your logo for a custom QR code</p>
+          </div>
+          <div class="step fade-in">
+            <div class="step-number">2</div>
+            <h3>Customize</h3>
+            <p>Choose colors, add your brand, and configure tracking options</p>
+          </div>
+          <div class="step fade-in">
+            <div class="step-number">3</div>
+            <h3>Download & Share</h3>
+            <p>Get your QR code or short URL instantly. Ready to share anywhere!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing">
+      <div class="container">
+        <div class="pricing-card">
+          <div class="pricing-content">
+            <div class="pricing-badge">ONE-TIME PAYMENT</div>
+            <div class="pricing-price">$19</div>
+            <p class="pricing-desc">Lifetime access, no monthly fees</p>
+            <ul class="pricing-features">
+              <li>Unlimited QR code generations</li>
+              <li>Unlimited short URLs</li>
+              <li>Custom branding & colors</li>
+              <li>Analytics dashboard</li>
+              <li>Developer API access</li>
+              <li>Priority support</li>
+            </ul>
+            <button class="pricing-cta" id="pricingBtn">Get Started Now</button>
+            <div class="pricing-guarantee">
+              <span>🔒</span> 30-day money-back guarantee
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="container">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <div class="faq-list">
+          <details class="faq-item">
+            <button class="faq-question">What does "lifetime access" mean?</button>
+            <div class="faq-answer">You pay once and get access forever. No monthly subscriptions, no hidden fees. All future updates are included.</div>
+          </details>
+          <details class="faq-item">
+            <button class="faq-question">Can I use this for commercial projects?</button>
+            <div class="faq-answer">Absolutely! You can use URL Forge for unlimited personal and commercial projects. Sell your QR codes to clients.</div>
+          </details>
+          <details class="faq-item">
+            <button class="faq-question">Is there an API?</button>
+            <div class="faq-answer">Yes! We provide a RESTful API with full documentation. Generate QR codes and short URLs programmatically.</div>
+          </details>
+          <details class="faq-item">
+            <button class="faq-question">What file formats do you support?</button>
+            <div class="faq-answer">QR codes: PNG, SVG, EPS. Short URLs work everywhere. We also provide PNG at multiple resolutions.</div>
+          </details>
+          <details class="faq-item">
+            <button class="faq-question">What's your refund policy?</button>
+            <div class="faq-answer">We offer a 30-day money-back guarantee. If you're not satisfied, email us for a full refund. No questions asked.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-logo"><span>⚡</span> URL Forge</div>
+      <p class="footer-text">All Your Links, One Powerful Tool</p>
+      <div class="footer-links">
+        <a href="#">GitHub</a>
+        <a href="#">Twitter</a>
+        <a href="#">Support</a>
+      </div>
+      <p class="copyright">© 2026 URL Forge. Built with ❤️ by UniverseCreator</p>
+    </div>
+  </footer>
+
+  <script>
+    const CHECKOUT_URL = window.__CHECKOUT_URL || null;
+
+    // Checkout button handlers
+    function handleBuy() {
+      if (CHECKOUT_URL) {
+        window.open(CHECKOUT_URL, '_blank');
+      } else {
+        alert('Store coming soon! Contact @OtonomUniverseCreator on Telegram.');
+      }
+    }
+
+    document.getElementById('headerBuyBtn').addEventListener('click', handleBuy);
+    document.getElementById('heroBuyBtn').addEventListener('click', handleBuy);
+    document.getElementById('pricingBtn').addEventListener('click', handleBuy);
+
+    // Demo functionality
+    document.getElementById('generateBtn').addEventListener('click', function() {
+      const url = document.getElementById('demoUrl').value;
+      const type = document.getElementById('demoType').value;
+      const resultDiv = document.getElementById('demoResult');
+
+      if (!url) {
+        alert('Please enter a URL');
+        return;
+      }
+
+      resultDiv.innerHTML = '<p>⏳ Generating...</p>';
+
+      setTimeout(() => {
+        if (type === 'qr') {
+          resultDiv.innerHTML = `
+            <div style="width:180px;height:180px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;">
+              <div style="width:140px;height:140px;background:#000;border-radius:8px;"></div>
+            </div>
+            <p class="demo-url">${url.substring(0, 40)}...</p>
+            <p class="demo-result-text">QR Code ready! Download in dashboard.</p>
+          `;
+        } else {
+          const shortCode = Math.random().toString(36).substring(2, 8);
+          resultDiv.innerHTML = `
+            <p style="font-size:2rem;margin-bottom:0.5rem;">🔗</p>
+            <p class="demo-url">uforge.app/${shortCode}</p>
+            <p class="demo-result-text">Your short URL is ready!</p>
+          `;
+        }
+      }, 800);
+    });
+
+    // Scroll animations
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

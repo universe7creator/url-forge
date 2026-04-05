@@ -1,0 +1,14 @@
+{
+  "name": "url-forge",
+  "version": "1.0.0",
+  "description": "Generate QR codes, short URLs, and link management tools",
+  "main": "api/process.js",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "vercel-build": "echo 'Build complete'"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

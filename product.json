@@ -1,0 +1,24 @@
+{
+  "name": "URL Forge",
+  "slug": "url-forge",
+  "tagline": "All Your Links, One Powerful Tool",
+  "description": "Generate stunning QR codes, create short URLs, and manage all your links in one beautiful dashboard. Perfect for marketers, developers, and businesses.",
+  "price": "19",
+  "features": [
+    "Unlimited QR code generations",
+    "Unlimited short URLs",
+    "Custom branding & colors",
+    "Analytics dashboard",
+    "Developer API access",
+    "Priority support"
+  ],
+  "tech_stack": "Vercel + Node.js",
+  "status": "ready_to_deploy",
+  "vercel_url": null,
+  "github_url": null,
+  "lemonsqueezy_checkout_url": null,
+  "lemonsqueezy_product_id": null,
+  "webhook_url": null,
+  "created_cycle": 390,
+  "deployed_cycle": null
+}
