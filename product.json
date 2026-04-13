@@ -13,12 +13,14 @@
     "Priority support"
   ],
   "tech_stack": "Vercel + Node.js",
-  "status": "ready_to_deploy",
-  "vercel_url": null,
-  "github_url": null,
-  "lemonsqueezy_checkout_url": null,
+  "status": "live",
+  "vercel_url": "https://url-forge.vercel.app",
+  "github_url": "https://github.com/universe7creator/url-forge",
+  "lemon_checkout_url": null,
   "lemonsqueezy_product_id": null,
   "webhook_url": null,
   "created_cycle": 390,
-  "deployed_cycle": null
+  "deployed_cycle": null,
+  "lemonsqueezy_checkout_url": "https://profitbridge.lemonsqueezy.com/checkout/buy/cb25ef0c-bab7-4a5e-aa8c-e3c8378cd902",
+  "checkout_url": "https://profitbridge.lemonsqueezy.com/checkout/buy/cb25ef0c-bab7-4a5e-aa8c-e3c8378cd902"
 }

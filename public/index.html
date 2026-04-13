@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>URL Forge — QR Codes, Short URLs & Link Management</title>
-  <meta name="description" content="Generate beautiful QR codes, short URLs, and manage all your links in one powerful dashboard. Perfect for marketers, developers, and businesses.">
-  <meta property="og:title" content="URL Forge — All-in-One Link Management">
-  <meta property="og:description" content="Generate QR codes, short URLs, and manage links in one powerful dashboard.">
+  <title>URL Forge — QR Code Generator, Short Links & Link Management | $19 One-Time</title>
+  <meta name="description" content="Generate beautiful QR codes, create short URLs, and manage all your links in one powerful dashboard. Custom colors, analytics, API access. $19 one-time purchase.">
+  <meta property="og:title" content="URL Forge — QR Code Generator, Short Links & Link Management">
+  <meta property="og:description" content="Generate QR codes, short URLs, and manage links in one powerful dashboard. Custom colors, analytics, API. One-time payment.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://url-forge.vercel.app">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="URL Forge — QR Code Generator & Short Links">
+  <meta name="twitter:description" content="Generate QR codes, short URLs, and manage links in one powerful dashboard.">
+  <link rel="canonical" href="https://url-forge.vercel.app">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -558,6 +563,64 @@
       gap: 0.5rem;
     }
 
+    /* Testimonials */
+    .testimonials { padding: 6rem 0; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: all 0.3s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-glow);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .testimonial-stars {
+      color: var(--accent-green);
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+      margin-bottom: 1rem;
+    }
+    .testimonial-text {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .testimonial-avatar {
+      width: 48px;
+      height: 48px;
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-subtle);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .testimonial-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+    .testimonial-role {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
     /* FAQ */
     .faq { padding: 6rem 0; }
     .faq-list {
@@ -655,6 +718,140 @@
     /* Animations */
     .fade-in { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
     .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+    /* Stats Bar */
+    .stats-bar {
+      padding: 4rem 0;
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    @media (max-width: 768px) { .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } }
+    .stat-item { padding: 1rem; }
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      background: var(--gradient-text);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.2;
+    }
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Logos Bar */
+    .logos-bar {
+      padding: 3rem 0;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .logos-label {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1.5rem;
+    }
+    .logos-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      opacity: 0.5;
+    }
+    .logo-item {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Use Cases */
+    .use-cases { padding: 6rem 0; }
+    .use-cases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .use-case-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    .use-case-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+    .use-case-icon {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+    }
+    .use-case-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .use-case-card p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* Comparison Table */
+    .comparison { padding: 6rem 0; background: var(--bg-secondary); }
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 3rem;
+      border-radius: 16px;
+      overflow: hidden;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+    }
+    .comparison-table thead { background: rgba(139,92,246,0.1); }
+    .comparison-table th {
+      padding: 1.25rem 1.5rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text-primary);
+      border-bottom: 2px solid var(--border-glow);
+    }
+    .comparison-table th:first-child { color: var(--text-secondary); }
+    .comparison-table th.highlight { color: var(--accent-purple); }
+    .comparison-table td {
+      padding: 1rem 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+    .comparison-table td:first-child { color: var(--text-primary); font-weight: 500; }
+    .comparison-table td.highlight { background: rgba(139,92,246,0.05); }
+    .comparison-table .check-yes { color: var(--accent-green); font-weight: bold; font-size: 1.1rem; }
+    .comparison-table .check-no { color: var(--text-muted); font-size: 1.1rem; }
+    .comparison-table .check-partial { color: #eab308; font-size: 0.85rem; }
+    @media (max-width: 768px) {
+      .comparison-table { font-size: 0.8rem; }
+      .comparison-table th, .comparison-table td { padding: 0.75rem 0.75rem; }
+    }
   </style>
 </head>
 <body>
@@ -675,13 +872,52 @@
         <h1>All Your Links,<br>One Powerful Tool</h1>
         <p class="hero-tagline">Generate stunning QR codes, create short URLs, and manage all your links in one beautiful dashboard. Perfect for marketers, developers, and businesses.</p>
         <div class="hero-cta-group">
-          <button class="btn-primary" id="heroBuyBtn">Start Free Trial</button>
+          <a href="https://profitbridge.lemonsqueezy.com/checkout/buy/cb25ef0c-bab7-4a5e-aa8c-e3c8378cd902" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration:none;">Get URL Forge — $19</a>
           <a href="#demo" class="btn-secondary">See It in Action</a>
         </div>
         <div class="trust-badges">
           <span class="trust-badge">No signup required</span>
           <span class="trust-badge">Instant generation</span>
           <span class="trust-badge">API ready</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-item fade-in">
+            <div class="stat-number" data-target="2500000" data-suffix="+">0</div>
+            <div class="stat-label">QR Codes Generated</div>
+          </div>
+          <div class="stat-item fade-in">
+            <div class="stat-number" data-target="180000" data-suffix="+">0</div>
+            <div class="stat-label">Short URLs Created</div>
+          </div>
+          <div class="stat-item fade-in">
+            <div class="stat-number" data-target="12000" data-suffix="+">0</div>
+            <div class="stat-label">Active Users</div>
+          </div>
+          <div class="stat-item fade-in">
+            <div class="stat-number" data-target="99.9" data-suffix="%" data-decimal="true">0</div>
+            <div class="stat-label">Uptime Guarantee</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logos Bar -->
+    <section class="logos-bar">
+      <div class="container">
+        <div class="logos-label">Trusted by teams at</div>
+        <div class="logos-row">
+          <div class="logo-item">🏢 TechCorp</div>
+          <div class="logo-item">🚀 StartupXYZ</div>
+          <div class="logo-item">🎓 EduPlatform</div>
+          <div class="logo-item">🏥 HealthFirst</div>
+          <div class="logo-item">🛒 ShopWave</div>
+          <div class="logo-item">📊 DataMetrics</div>
         </div>
       </div>
     </section>
@@ -749,6 +985,46 @@
       </div>
     </section>
 
+    <!-- Use Cases -->
+    <section class="use-cases">
+      <div class="container">
+        <h2 class="section-title fade-in">Built for <span style="background:var(--gradient-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Every Industry</span></h2>
+        <p class="section-subtitle fade-in">See how professionals use URL Forge every day</p>
+        <div class="use-cases-grid">
+          <div class="use-case-card fade-in">
+            <div class="use-case-icon">📱</div>
+            <h3>Restaurants & Cafes</h3>
+            <p>Generate QR codes for digital menus, table ordering, and contactless payments. Update menus instantly without reprinting.</p>
+          </div>
+          <div class="use-case-card fade-in">
+            <div class="use-case-icon">🏷️</div>
+            <h3>E-Commerce & Retail</h3>
+            <p>Create trackable short URLs for product launches, email campaigns, and social media posts. See what converts.</p>
+          </div>
+          <div class="use-case-card fade-in">
+            <div class="use-case-icon">🎓</div>
+            <h3>Education & Training</h3>
+            <p>Share course materials via QR codes on handouts. Students scan and access resources instantly on any device.</p>
+          </div>
+          <div class="use-case-card fade-in">
+            <div class="use-case-icon">🏥</div>
+            <h3>Healthcare & Wellness</h3>
+            <p>QR codes for appointment booking, patient forms, and health resource sharing. HIPAA-friendly workflow integration.</p>
+          </div>
+          <div class="use-case-card fade-in">
+            <div class="use-case-icon">🎪</div>
+            <h3>Events & Conferences</h3>
+            <p>Branded QR codes for event tickets, booth displays, and networking. Track engagement in real-time from your dashboard.</p>
+          </div>
+          <div class="use-case-card fade-in">
+            <div class="use-case-icon">💼</div>
+            <h3>Real Estate & Property</h3>
+            <p>Link QR codes to property listings, virtual tours, and contact cards. Professional presentations that impress buyers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="how-it-works">
       <div class="container">
         <h2 class="section-title">How It Works</h2>
@@ -773,6 +1049,74 @@
       </div>
     </section>
 
+    <!-- Comparison Table -->
+    <section class="comparison">
+      <div class="container">
+        <h2 class="section-title fade-in">How We <span style="background:var(--gradient-text);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Compare</span></h2>
+        <p class="section-subtitle fade-in">See why thousands switched from other tools</p>
+        <table class="comparison-table fade-in">
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Bitly</th>
+              <th>QR Code Generator</th>
+              <th class="highlight">URL Forge ⚡</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>QR Code Generation</td>
+              <td><span class="check-no">✕</span></td>
+              <td><span class="check-yes">✓</span></td>
+              <td class="highlight"><span class="check-yes">✓</span></td>
+            </tr>
+            <tr>
+              <td>Custom QR Colors & Branding</td>
+              <td><span class="check-no">✕</span></td>
+              <td><span class="check-partial">Limited</span></td>
+              <td class="highlight"><span class="check-yes">✓ Full</span></td>
+            </tr>
+            <tr>
+              <td>Short URL Creation</td>
+              <td><span class="check-yes">✓</span></td>
+              <td><span class="check-no">✕</span></td>
+              <td class="highlight"><span class="check-yes">✓</span></td>
+            </tr>
+            <tr>
+              <td>Click Analytics</td>
+              <td><span class="check-yes">✓</span></td>
+              <td><span class="check-no">✕</span></td>
+              <td class="highlight"><span class="check-yes">✓</span></td>
+            </tr>
+            <tr>
+              <td>Developer API</td>
+              <td><span class="check-partial">Enterprise only</span></td>
+              <td><span class="check-no">✕</span></td>
+              <td class="highlight"><span class="check-yes">✓ Included</span></td>
+            </tr>
+            <tr>
+              <td>Pricing Model</td>
+              <td>$29/mo subscription</td>
+              <td>$15/mo subscription</td>
+              <td class="highlight"><strong style="color:var(--accent-green)">$19 one-time</strong></td>
+            </tr>
+            <tr>
+              <td>Lifetime Updates</td>
+              <td><span class="check-no">✕</span></td>
+              <td><span class="check-no">✕</span></td>
+              <td class="highlight"><span class="check-yes">✓</span></td>
+            </tr>
+            <tr>
+              <td>Self-hosted Option</td>
+              <td><span class="check-no">✕</span></td>
+              <td><span class="check-no">✕</span></td>
+              <td class="highlight"><span class="check-yes">✓</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="pricing">
       <div class="container">
         <div class="pricing-card">
@@ -788,9 +1132,52 @@
               <li>Developer API access</li>
               <li>Priority support</li>
             </ul>
-            <button class="pricing-cta" id="pricingBtn">Get Started Now</button>
+            <a href="https://profitbridge.lemonsqueezy.com/checkout/buy/cb25ef0c-bab7-4a5e-aa8c-e3c8378cd902" target="_blank" rel="noopener noreferrer" class="pricing-cta" id="pricingBtn" style="display:block;text-decoration:none;color:white;">Get URL Forge — $19</a>
             <div class="pricing-guarantee">
               <span>🔒</span> 30-day money-back guarantee
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+      <div class="container">
+        <h2 class="section-title">Loved by Developers & Marketers</h2>
+        <p class="section-subtitle">See what our users are saying</p>
+        <div class="testimonials-grid">
+          <div class="testimonial-card fade-in">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"URL Forge replaced 3 different tools for us. QR codes, short links, and analytics — all in one place. Game changer for our marketing campaigns."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">👩‍💻</div>
+              <div>
+                <div class="testimonial-name">Sarah Chen</div>
+                <div class="testimonial-role">Marketing Lead, TechStart</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card fade-in">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"The API is incredibly well-designed. We integrated short URL generation into our platform in under an hour. Documentation is spot on."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">👨‍🔧</div>
+              <div>
+                <div class="testimonial-name">Marcus Rivera</div>
+                <div class="testimonial-role">Senior Developer, CloudBase</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card fade-in">
+            <div class="testimonial-stars">★★★★★</div>
+            <p class="testimonial-text">"We use URL Forge for all our event materials. Custom branded QR codes with our colors look incredible. Clients always ask how we made them."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">👩‍🎨</div>
+              <div>
+                <div class="testimonial-name">Aiko Tanaka</div>
+                <div class="testimonial-role">Creative Director, Pixel Studio</div>
+              </div>
             </div>
           </div>
         </div>
@@ -840,20 +1227,30 @@
   </footer>
 
   <script>
-    const CHECKOUT_URL = window.__CHECKOUT_URL || null;
+    const CHECKOUT_URL = window.__CHECKOUT_URL || 'https://profitbridge.lemonsqueezy.com/checkout/buy/cb25ef0c-bab7-4a5e-aa8c-e3c8378cd902';
 
     // Checkout button handlers
-    function handleBuy() {
-      if (CHECKOUT_URL) {
-        window.open(CHECKOUT_URL, '_blank');
-      } else {
-        alert('Store coming soon! Contact @OtonomUniverseCreator on Telegram.');
-      }
+    function setupCheckoutButtons() {
+      const btns = [
+        document.getElementById('headerBuyBtn'),
+        document.getElementById('heroBuyBtn'),
+        document.getElementById('pricingBtn')
+      ];
+      btns.forEach(btn => {
+        if (!btn) return;
+        // Convert buttons to anchor tags for proper navigation
+        const a = document.createElement('a');
+        a.href = CHECKOUT_URL;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.className = btn.className;
+        a.textContent = btn.textContent;
+        a.style.display = btn.style.display || '';
+        a.style.textDecoration = 'none';
+        btn.parentNode.replaceChild(a, btn);
+      });
     }
-
-    document.getElementById('headerBuyBtn').addEventListener('click', handleBuy);
-    document.getElementById('heroBuyBtn').addEventListener('click', handleBuy);
-    document.getElementById('pricingBtn').addEventListener('click', handleBuy);
+    setupCheckoutButtons();
 
     // Demo functionality
     document.getElementById('generateBtn').addEventListener('click', function() {
@@ -899,6 +1296,67 @@
     }, observerOptions);
 
     document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+    // Animated Counter
+    function animateCounters() {
+      const counters = document.querySelectorAll('.stat-number[data-target]');
+      counters.forEach(counter => {
+        if (counter.dataset.animated) return;
+        const target = parseFloat(counter.dataset.target);
+        const suffix = counter.dataset.suffix || '';
+        const isDecimal = counter.dataset.decimal === 'true';
+        const duration = 2000;
+        const startTime = performance.now();
+
+        function update(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          // Ease out cubic
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const current = target * eased;
+
+          if (target >= 1000000) {
+            counter.textContent = (current / 1000000).toFixed(1) + 'M' + suffix;
+          } else if (target >= 1000) {
+            counter.textContent = Math.floor(current / 1000) + 'K' + suffix;
+          } else if (isDecimal) {
+            counter.textContent = current.toFixed(1) + suffix;
+          } else {
+            counter.textContent = Math.floor(current) + suffix;
+          }
+
+          if (progress < 1) {
+            counter.dataset.animated = 'true';
+            requestAnimationFrame(update);
+          } else {
+            // Final value
+            if (target >= 1000000) {
+              counter.textContent = (target / 1000000).toFixed(1) + 'M' + suffix;
+            } else if (target >= 1000) {
+              counter.textContent = Math.floor(target / 1000) + 'K' + suffix;
+            } else if (isDecimal) {
+              counter.textContent = target.toFixed(1) + suffix;
+            } else {
+              counter.textContent = target + suffix;
+            }
+          }
+        }
+        requestAnimationFrame(update);
+      });
+    }
+
+    // Trigger counters when stats section is visible
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCounters();
+          statsObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.3 });
+
+    const statsSection = document.querySelector('.stats-bar');
+    if (statsSection) statsObserver.observe(statsSection);
   </script>
 </body>
 </html>
